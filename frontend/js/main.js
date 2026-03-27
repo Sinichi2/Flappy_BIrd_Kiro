@@ -4,6 +4,13 @@ import { GameCanvas }    from './game/GameCanvas.js';
 import { ScreenManager } from './ui/ScreenManager.js';
 import { submitScore }   from './api/ScoreApiClient.js';
 
+// Prevent spacebar from scrolling the page
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'Space') {
+    e.preventDefault();
+  }
+});
+
 const startBtn   = document.getElementById('start-btn');
 const restartBtn = document.getElementById('restart-btn');
 

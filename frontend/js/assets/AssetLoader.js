@@ -1,8 +1,8 @@
 export async function loadAssets() {
   const [sprite, jumpSound, gameOverSound] = await Promise.all([
-    loadImage('../assets/ghosty.png'),
-    loadAudio('../assets/jump.wav'),
-    loadAudio('../assets/game_over.wav'),
+    loadImage('./assets/ghosty.png'),
+    loadAudio('./assets/jump.wav'),
+    loadAudio('./assets/game_over.wav'),
   ]);
   return { sprite, jumpSound, gameOverSound };
 }

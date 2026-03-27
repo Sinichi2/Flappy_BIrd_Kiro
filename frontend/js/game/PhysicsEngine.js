@@ -1,7 +1,7 @@
 // Physics constants — tuned so Ghosty falls from midpoint (y=300) to ground in ~0.4s
 // Derived: g = 2 * 300 / 0.4² = 3750 px/s²
 const GRAVITY = 3750;
-const FLAP_STRENGTH = 600;   // upward velocity impulse (px/s)
+const FLAP_STRENGTH = 700;   // upward velocity impulse (px/s)
 const MAX_FALL_SPEED = 900;  // terminal velocity cap (px/s)
 
 const GHOSTY_WIDTH = 48;
