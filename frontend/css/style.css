@@ -1,0 +1,132 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #1a1a2e;
+  color: #eee;
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.hidden { display: none !important; }
+
+/* ── Shared screen layout ── */
+#start-screen,
+#game-over-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 40px;
+  background: #16213e;
+  border-radius: 12px;
+  min-width: 340px;
+}
+
+.game-title {
+  font-size: 2.4rem;
+  color: #e94560;
+  letter-spacing: 2px;
+}
+
+/* ── Input ── */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+#username-input {
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 2px solid #0f3460;
+  background: #0f3460;
+  color: #eee;
+  font-size: 1rem;
+  width: 100%;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#username-input:focus { border-color: #e94560; }
+
+.input-error {
+  color: #e94560;
+  font-size: 0.8rem;
+  min-height: 1em;
+}
+
+/* ── Buttons ── */
+button {
+  padding: 12px 32px;
+  border: none;
+  border-radius: 6px;
+  background: #e94560;
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+button:hover:not(:disabled) { background: #c73652; }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ── Scoreboard ── */
+#scoreboard {
+  width: 100%;
+  margin-top: 8px;
+}
+
+#scoreboard h2 {
+  font-size: 1rem;
+  color: #aaa;
+  text-align: center;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#scoreboard-content ol {
+  list-style: decimal inside;
+  padding: 0;
+}
+
+#scoreboard-content li {
+  padding: 6px 10px;
+  border-bottom: 1px solid #0f3460;
+  font-size: 0.95rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+#scoreboard-content li:last-child { border-bottom: none; }
+
+.scoreboard-error {
+  color: #aaa;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ── Game Over scores ── */
+#final-score, #high-score {
+  font-size: 1.3rem;
+  color: #eee;
+}
+
+#high-score { color: #f5a623; }
+
+/* ── Canvas ── */
+#game-canvas {
+  display: block;
+  border: 2px solid #e94560;
+  border-radius: 4px;
+}

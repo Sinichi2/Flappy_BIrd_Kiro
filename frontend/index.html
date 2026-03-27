@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flappy Kiro</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Start Screen -->
+  <div id="start-screen" data-testid="start-screen">
+    <h1 class="game-title">Flappy Kiro</h1>
+    <div class="input-group">
+      <input
+        id="username-input"
+        data-testid="username-input"
+        type="text"
+        maxlength="32"
+        placeholder="Enter your username"
+        autocomplete="off"
+      />
+      <span id="username-error" class="input-error" aria-live="polite"></span>
+    </div>
+    <button id="start-btn" data-testid="start-btn" disabled>Start</button>
+    <div id="scoreboard" data-testid="scoreboard">
+      <h2>Scoreboard</h2>
+      <div id="scoreboard-content" data-testid="scoreboard-content">Loading...</div>
+    </div>
+  </div>
+
+  <!-- Game Screen -->
+  <div id="game-screen" data-testid="game-screen" class="hidden">
+    <canvas id="game-canvas" data-testid="game-canvas" width="800" height="600"></canvas>
+  </div>
+
+  <!-- Game Over Screen -->
+  <div id="game-over-screen" data-testid="game-over-screen" class="hidden">
+    <h1 class="game-title">Game Over</h1>
+    <p id="final-score" data-testid="final-score"></p>
+    <p id="high-score" data-testid="high-score"></p>
+    <button id="restart-btn" data-testid="restart-btn">Restart</button>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
