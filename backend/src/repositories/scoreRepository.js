@@ -1,18 +1,16 @@
-const pool = require('../db/connection');
+// In-memory store: { [username]: score }
+const store = {};
 
 async function upsert(username, score) {
-  await pool.execute(
-    `INSERT INTO players (username, score) VALUES (?, ?)
-     ON DUPLICATE KEY UPDATE score = IF(VALUES(score) > score, VALUES(score), score)`,
-    [username, score]
-  );
+  if (store[username] === undefined || score > store[username]) {
+    store[username] = score;
+  }
 }
 
 async function findAllOrderedByScore() {
-  const [rows] = await pool.execute(
-    'SELECT username, score FROM players ORDER BY score ASC'
-  );
-  return rows;
+  return Object.entries(store)
+    .map(([username, score]) => ({ username, score }))
+    .sort((a, b) => a.score - b.score);
 }
 
 module.exports = { upsert, findAllOrderedByScore };
